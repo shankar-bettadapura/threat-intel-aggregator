@@ -1,79 +1,45 @@
-\# Threat Intelligence Aggregator
-
-
+# Threat Intelligence Aggregator
 
 A command-line tool that queries open-source CTI feeds to enrich threat indicators — IP addresses, domains, URLs, and file hashes — and generates a structured HTML threat report.
 
-
-
-\## Data Sources
-
-
+## Data Sources
 
 | Source | Indicator Types | Auth |
-
 |--------|----------------|------|
-
 | AlienVault OTX | IP, Domain | API key (free) |
-
 | AbuseIPDB | IP | API key (free) |
-
 | URLhaus (abuse.ch) | URL, Hash | None |
 
-
-
-\## Usage
-
-
+## Usage
 
 ```bash
-
-\# Investigate an IP address
-
+# Investigate an IP address
 python main.py 185.220.101.45 --type ip
 
-
-
-\# Investigate a domain
-
+# Investigate a domain
 python main.py malware-domain.ru --type domain
 
-
-
-\# Check a URL
-
+# Check a URL
 python main.py http://malicious.site/payload.exe --type url
 
-
-
-\# Check a file hash (SHA256)
-
+# Check a file hash (SHA256)
 python main.py a3f4b2c1d8e9... --type hash
-
 ```
-
-
 
 Output is saved as an HTML report in `reports/` with a CLEAN / SUSPICIOUS / MALICIOUS verdict.
 
+## Setup
 
+1. Clone the repo and navigate into it
+2. Create a virtual environment: `python -m venv venv`
+3. Activate it: `venv\Scripts\activate` (Windows) or `source venv/bin/activate` (Mac/Linux)
+4. Install dependencies: `pip install -r requirements.txt`
+5. Create `.env` in the project root and add your API keys:
 
-\## Setup
-
-
-
-1\. Clone the repo and navigate into it
-
-2\. Create a virtual environment: `python -m venv venv`
-
-3\. Activate it: `venv\\Scripts\\activate` (Windows) or `source venv/bin/activate` (Mac/Linux)
-
-4\. Install dependencies: `pip install -r requirements.txt`
-
-5\. Create `.env` in the project root and add your API keys:
-
+```
 OTX_API_KEY=your_key_here
 ABUSEIPDB_API_KEY=your_key_here
+```
 
 Free API keys:
 - AlienVault OTX: https://otx.alienvault.com
@@ -97,6 +63,7 @@ False positives exist, particularly for shared infrastructure (CDNs, cloud provi
 
 ## Project Structure
 
+```
 threat-intel-aggregator/
 ├── intel/
 │   ├── otx.py          AlienVault OTX API client
@@ -106,6 +73,7 @@ threat-intel-aggregator/
 ├── main.py             CLI entry point
 ├── requirements.txt
 └── README.md
+```
 
 ## Author
 
